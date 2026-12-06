@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ОГЭ по информатике — тренажёр, вариант и справочник</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ОГЭ по информатике</h1>
+      <p>Тренажёр, полный вариант ОГЭ и справочник</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Разделы сайта">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-view="trainer">Тренажёр</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="exam">Вариант ОГЭ</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="reference">Справочник</button>
+    </nav>
+
+    <!-- ── Тренажёр ───────────────────────────────────────────── -->
+    <section id="trainerView" role="tabpanel">
+      <section class="stats" aria-label="Статистика">
+        <div class="stat">
+          <span class="value" id="statSolved">0</span>
+          <span class="label">решено</span>
+        </div>
+        <div class="stat">
+          <span class="value" id="statRight">0</span>
+          <span class="label">верно</span>
+        </div>
+        <div class="stat">
+          <span class="value" id="statAccuracy">0%</span>
+          <span class="label">точность</span>
+        </div>
+      </section>
+
+      <nav class="topics" id="topics" aria-label="Выбор темы"></nav>
+
+      <main class="card">
+        <div class="card-top">
+          <span class="badge" id="topicBadge">Тема</span>
+          <span class="counter" id="counter">Задание 1</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+        <h2 class="question" id="question"></h2>
+        <div class="question-html" id="questionHtml" hidden></div>
+        <pre class="code" id="code" hidden></pre>
+
+        <div class="options" id="options" hidden></div>
+
+        <form class="answer-row" id="answerForm" hidden>
+          <input
+            id="answerInput"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Введите ответ"
+            aria-label="Ответ"
+          >
+          <button class="btn" type="submit" id="checkBtn">Проверить</button>
+        </form>
+
+        <div class="feedback" id="feedback" hidden></div>
+
+        <div class="card-actions">
+          <button class="btn ghost" type="button" id="resetBtn">Сбросить прогресс</button>
+          <button class="btn" type="button" id="nextBtn" hidden>Следующее задание →</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ── Полный вариант ОГЭ ─────────────────────────────────── -->
+    <section id="examView" role="tabpanel" hidden>
+      <div id="examStart" class="card exam-start">
+        <span class="badge">ОГЭ 2026 · информатика</span>
+        <h2>Полный вариант ОГЭ</h2>
+        <p class="exam-lead">16 заданий по типам открытого банка ФИПИ. Таймер на 150 минут включается после старта, ответы проверяются после завершения.</p>
+
+        <div class="exam-facts">
+          <div class="exam-fact">
+            <span class="value">16</span>
+            <span class="label">заданий</span>
+          </div>
+          <div class="exam-fact">
+            <span class="value">150</span>
+            <span class="label">минут</span>
+          </div>
+          <div class="exam-fact">
+            <span class="value">21</span>
+            <span class="label">первичный балл</span>
+          </div>
+        </div>
+
+        <ul class="exam-plan">
+          <li><b>Часть 1 (№ 1–10)</b> — 10 заданий с кратким ответом, по 1 баллу.</li>
+          <li><b>Часть 2 (№ 11–16)</b> — 6 практических заданий: № 11–12 с кратким ответом, № 13–16 с развёрнутым ответом.</li>
+          <li>Баллы: № 1–12 — по 1, № 13 и 15–16 — по 2, № 14 — 3.</li>
+        </ul>
+
+        <div class="ref-note">
+          В веб-версии практические задания № 13–16 адаптированы: вместо файла нужно ввести итоговый ответ.
+          Это тренирует ход решения, но не заменяет работу в редакторе, таблицах и среде программирования.
+        </div>
+
+        <button class="btn" type="button" id="examStartBtn">Начать вариант</button>
+      </div>
+
+      <div id="examPlay" hidden>
+        <div class="exam-bar">
+          <div class="exam-timer" id="examTimer">150:00</div>
+          <div class="exam-progress" id="examProgress">Отвечено 0 из 16</div>
+          <button class="btn ghost" type="button" id="examFinishTop">Завершить вариант</button>
+        </div>
+
+        <div class="exam-layout">
+          <aside class="exam-nav" aria-label="Навигация по заданиям">
+            <div class="exam-nav-title">Задания</div>
+            <div class="exam-nav-grid" id="examNav"></div>
+          </aside>
+          <main class="card exam-card" id="examCard"></main>
+        </div>
+
+        <div class="exam-actions">
+          <button class="btn ghost" type="button" id="examPrev">← Назад</button>
+          <button class="btn" type="button" id="examNext">Вперёд →</button>
+        </div>
+      </div>
+
+      <div id="examResult" class="card exam-result" hidden></div>
+    </section>
+
+    <!-- ── Справочник ─────────────────────────────────────────── -->
+    <section id="referenceView" role="tabpanel" hidden>
+      <div class="ref-search">
+        <input
+          id="refSearch"
+          type="search"
+          autocomplete="off"
+          placeholder="Поиск по справочнику: де Морган, маска, Кбайт…"
+          aria-label="Поиск по справочнику"
+        >
+        <span class="ref-count" id="refCount"></span>
+      </div>
+
+      <div id="referenceList" class="ref-list"></div>
+      <p id="refEmpty" class="ref-empty" hidden>Ничего не найдено. Попробуйте другой запрос.</p>
+    </section>
+  </div>
+
+  <script src="tasks.js"></script>
+  <script src="fipi.js"></script>
+  <script src="reference.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
